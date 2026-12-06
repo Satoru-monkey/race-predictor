@@ -15,6 +15,10 @@ KEYS = ["race_id", "boat"]
 
 
 def main(argv):
+    import boatrace
+    if boatrace.PAUSED and "--force" not in argv:
+        print(boatrace.PAUSED_MESSAGE)
+        return
     old = store.load("boat")
     end = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date() - dt.timedelta(days=1)  # 日本時間の昨日
     if not old.empty:

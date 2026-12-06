@@ -15,6 +15,16 @@ pip install -q --ignore-installed blinker -r requirements.txt
 
 学習済みモデルと成績の集計表は `models/` に入っているので、過去データのダウンロードや学習は不要です。
 
+## 競艇・競馬とも一時停止中（2026-12-06 持ち主の判断）
+
+BOAT RACE 公式サイトとデータ配布、netkeiba が、Python からのアクセスを拒否（403）するようになった。
+持ち主は「サイト側がアクセスを拒否しているなら、すり抜けるのは危ない」と判断し、データ取得をいったん止めた。
+
+- 予想を聞かれたら、一時停止中であることと理由を伝える（`ask.py` も停止中と答える）
+- curl やブラウザのふりなど、別の方法で取得してアクセス拒否を回避しない
+- 再開は持ち主が決める。再開するときは `boatrace/__init__.py`・`keiba/__init__.py` の `PAUSED` を `False` にし、
+  週次の学び直しの予約（scheduled task「競艇・競馬モデルの週次学び直し」）を有効に戻す
+
 ## 聞かれ方とコマンド
 
 | 聞かれ方の例 | コマンド |
@@ -46,8 +56,7 @@ pip install -q --ignore-installed blinker -r requirements.txt
 
 ## 自動の学び直し
 
-毎週月曜 10:37（日本時間）に、スケジュール実行のClaudeが `python -m boatrace.update` と
-`python -m keiba.update` を実行し、`data/store/`・`models/`・`reports/` を main に push する
+（一時停止中は、この予約も止めてある）毎週月曜 10:37（日本時間）に、スケジュール実行のClaudeが `python -m keiba.update` を実行し、`data/store/`・`models/`・`reports/` を main に push する
 （netkeiba に日曜の結果が載るのを待つため、朝早くには動かさない）。
 表にしたデータは `data/store/` に月ごとに保存してあり、更新では続きの日だけを取得する。
 

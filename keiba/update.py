@@ -19,6 +19,10 @@ KEYS = ["race_id", "umaban"]
 
 
 def main(argv):
+    import keiba
+    if keiba.PAUSED and "--force" not in argv:
+        print(keiba.PAUSED_MESSAGE)
+        return
     old = store.load("keiba")
     have = set(old["date"].str.replace("-", "")) if not old.empty else set()
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()  # 日本時間

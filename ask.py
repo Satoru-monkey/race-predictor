@@ -53,6 +53,10 @@ def venue_code(name: str, table: dict) -> str:
 
 # ------------------------------------------------------------ 競艇
 def boat_list(day: dt.date, top: int):
+    import boatrace
+    if boatrace.PAUSED:
+        print(boatrace.PAUSED_MESSAGE)
+        return
     from boatrace import predict
     races = predict.day_overview(day)
     if not races:
@@ -69,6 +73,10 @@ def boat_list(day: dt.date, top: int):
 
 
 def boat_race(venue: str, rno: int, day: dt.date):
+    import boatrace
+    if boatrace.PAUSED:
+        print(boatrace.PAUSED_MESSAGE)
+        return
     from boatrace import predict
     from boatrace.parse import VENUES
     r = predict.predict_race(day, venue_code(venue, VENUES), rno)
@@ -94,6 +102,10 @@ def boat_race(venue: str, rno: int, day: dt.date):
 
 # ------------------------------------------------------------ 競馬
 def keiba_list(day: dt.date, upset: bool = False):
+    import keiba
+    if keiba.PAUSED:
+        print(keiba.PAUSED_MESSAGE)
+        return
     from keiba import predict
     races = predict.day_races(day)
     if not races:
@@ -136,6 +148,10 @@ def _keiba_upset_list(races: list[dict]):
 
 
 def keiba_race(venue: str, rno: int, day: dt.date):
+    import keiba
+    if keiba.PAUSED:
+        print(keiba.PAUSED_MESSAGE)
+        return
     from keiba import predict
     from keiba.parse import VENUES
     code = venue_code(venue, VENUES)

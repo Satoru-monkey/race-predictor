@@ -40,6 +40,9 @@ app.jinja_env.globals["trio_label"] = trio_label
 
 @app.route("/")
 def index():
+    import boatrace
+    if boatrace.PAUSED:
+        return render_template("base.html").replace("<main></main>", f"<main><div class='card'>{boatrace.PAUSED_MESSAGE} 競馬は上のメニューから使えます。</div></main>")
     day = dt.date.fromisoformat(request.args.get("date") or today().isoformat())
     sort = request.args.get("sort", "trio")
     high = request.args.get("high") == "1"
@@ -61,6 +64,9 @@ def index():
 
 @app.route("/race/<date>/<jcd>/<int:rno>")
 def race(date, jcd, rno):
+    import boatrace
+    if boatrace.PAUSED:
+        return f"<p>{boatrace.PAUSED_MESSAGE}</p><p><a href='/keiba'>競馬へ</a></p>", 503
     if jcd not in VENUES or not 1 <= rno <= 12:
         abort(404)
     day = dt.date.fromisoformat(date)
@@ -148,6 +154,9 @@ def report():
 # ------------------------------------------------------------ 競馬
 @app.route("/keiba")
 def keiba_index():
+    import keiba
+    if keiba.PAUSED:
+        return f"<p>{keiba.PAUSED_MESSAGE}</p>", 503
     day = dt.date.fromisoformat(request.args.get("date") or _next_weekend().isoformat())
     error, races = None, []
     try:
@@ -165,6 +174,9 @@ def keiba_index():
 
 @app.route("/keiba/race/<race_id>")
 def keiba_race(race_id):
+    import keiba
+    if keiba.PAUSED:
+        return f"<p>{keiba.PAUSED_MESSAGE}</p>", 503
     if not race_id.isdigit() or len(race_id) != 12:
         abort(404)
     day = dt.date.fromisoformat(request.args.get("date") or today().isoformat())
